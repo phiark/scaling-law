@@ -1,42 +1,27 @@
-import { newsAtom, showNewsModalAtom } from "@/atoms/news-atom";
-import { translationAtom } from "@/atoms/translations-atom";
-import { useAtomValue, useSetAtom } from "jotai";
 import React from "react";
 
 function Footer() {
-  const setShowNewsModal = useSetAtom(showNewsModalAtom);
-  const news = useAtomValue(newsAtom);
-  const t = useAtomValue(translationAtom);
-
   return (
-    <div className="p-2 text-center text-xs text-base-content/50">
-      {news && !news?.data?.dontShow && (
-        <button
-          className="badge badge-neutral mb-2"
-          onClick={() => setShowNewsModal(true)}
-        >
-          {t("FOOTER.NEWS_TITLE")}
-        </button>
-      )}
+    <div className="space-y-1 p-2 text-center text-xs text-base-content/50">
       <p>
-        {t("FOOTER.COPYRIGHT")} {new Date().getFullYear()} -{" "}
+        © {new Date().getFullYear()}{" "}
         <a
           className="font-bold"
-          href="https://github.com/upscayl/upscayl"
+          href="https://github.com/phiark/scaling-law"
           target="_blank"
         >
-          {t("TITLE")}
+          Scaling Law
         </a>
       </p>
       <p>
-        {t("FOOTER.TITLE")}
         <a
-          href="https://github.com/upscayl"
-          className="font-bold"
+          className="font-medium underline"
+          href="https://github.com/upscayl/upscayl"
           target="_blank"
         >
-          {t("FOOTER.LINK_TITLE")}
-        </a>
+          Based on Upscayl
+        </a>{" "}
+        · original developers and contributors retained in credits
       </p>
     </div>
   );

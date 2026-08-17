@@ -1,0 +1,9 @@
+<svg width="540" height="380" viewBox="0 0 540 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="540" height="380" fill="#0F172A"/>
+  <circle cx="270" cy="116" r="68" fill="#111C33" stroke="#334155" stroke-width="3"/>
+  <text x="229" y="139" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="56" font-weight="800" fill="#A5B4FC">S</text>
+  <text x="279" y="139" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="56" font-weight="800" fill="#22D3EE">L</text>
+  <text x="270" y="225" text-anchor="middle" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="32" font-weight="700">Scaling Law</text>
+  <text x="270" y="258" text-anchor="middle" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="15">Local image enhancement for macOS</text>
+  <text x="270" y="332" text-anchor="middle" fill="#64748B" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13">Drag Scaling Law to Applications</text>
+</svg>

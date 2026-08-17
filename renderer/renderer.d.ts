@@ -1,11 +1,11 @@
 import { IpcRenderer } from "electron";
 
 export interface IElectronAPI {
-  on: (command, func?) => IpcRenderer;
-  off: (command, func?) => IpcRenderer;
-  send: <T>(command, func?: T) => IpcRenderer;
-  invoke: (command, func?) => any;
-  platform: "mac" | "win" | "linux";
+  on: (command: string, func: (...args: any[]) => void) => () => void;
+  off: (command: string, func: (...args: any[]) => void) => void;
+  send: <T>(command: string, payload?: T) => void;
+  invoke: <T = unknown>(command: string, payload?: unknown) => Promise<T>;
+  platform: "mac";
   getSystemInfo: () => Promise<{
     platform: string | undefined;
     release: string;

@@ -1,19 +1,14 @@
 {
   "TITLE": "ابسكيل",
-  "INTRO": "مقدمة لسحابة ابسكيل",
   "HEADER": {
     "GITHUB_BUTTON_TITLE": "اعطني نجمة على github",
     "DESCRIPTION": "ذكاء اصطناعي لزيادة دقة الصور"
   },
-  "FOOTER": {
-    "NEWS_TITLE": "اخبار ابسكيل",
-    "COPYRIGHT": "حقوق النشر ©",
-    "TITLE": "بواسطة ",
-    "LINK_TITLE": "فريق ابسكيل"
-  },
   "SETTINGS": {
     "TITLE": "الاعدادات",
-    "CHANGE_LANGUAGE": { "TITLE": "تغيير اللغة" },
+    "CHANGE_LANGUAGE": {
+      "TITLE": "تغيير اللغة"
+    },
     "IMAGE_COMPRESSION": {
       "TITLE": "اختزال الصورة",
       "DESCRIPTION": "صيغة png , ربما لن تؤثر على حجم الملف بشكل كبير و عملية الضغط القوية قد يؤثر على الاداء, JPG و WEBP صيغ تفقد جودتها"
@@ -29,14 +24,9 @@
       "RESTART": "طلب اعادة تشغيل",
       "DESCRIPTION": "استخدام عرض مخصص للصورة, سيتم تعديل الطول بشكل تلقائي, تفعيل هذا الخيار سيبدل التحجيم الموضوع في الاعدادات"
     },
-    "DONATE": {
-      "DESCRIPTION": "اذا كنت تحب ما نفعل :)",
-      "BUTTON_TITLE": "💎 تبرع"
-    },
     "GPU_ID_INPUT": {
       "TITLE": "فهرس وحدة معالجة الرسوم",
-      "DESCRIPTION": "لمعلومات اكثر اقرأ وثائقنا",
-      "ADDITIONAL_DESCRIPTION": "فعل وضعية الاداء على الويندوز لتحصل على نتائج افضل"
+      "DESCRIPTION": "لمعلومات اكثر اقرأ وثائقنا"
     },
     "IMAGE_FORMAT": {
       "TITLE": "حفظ الصورة ك",
@@ -74,14 +64,6 @@
     "SAVE_OUTPUT_FOLDER": {
       "TITLE": "مجلد حفظ النتائج",
       "DESCRIPTION": "سيتم تذكر هذا المجلد في كل مرة , اذا فعلت هذا الخيار"
-    },
-    "AUTO_UPDATE": {
-      "TITLE": "تحديث تلقائي لابسكيل",
-      "DESCRIPTION": "سيتمم التحقق بشكل تلقائي للتحديثات , اذا فعلت هذا الخيار"
-    },
-    "ENABLE_CONTRIBUTION": {
-      "TITLE": "ساعدنا لتحسين ابسكيل",
-      "DESCRIPTION": "اذا فعلت هذا الخير يستم تجميع معلومات بشكل صامت لغرض تحسين الجودة"
     },
     "THEME": {
       "TITLE": "مظهر ابسكيل"
@@ -123,49 +105,10 @@
     },
     "MODEL_SELECTION": {
       "TITLE": "الخطوة الثانية",
-      "DESCRIPTION": "اختر نموذج الذكاء",
-      "IMPORTED_CUSTOM_MODELS": "استرد نموذج مخصص",
-      "BEFORE": "قبل",
-      "AFTER": "بعد",
-      "ZOOM": "تكبير",
-      "MODELS": {
-        "upscayl-standard-4x": {
-          "NAME": "ابسكيل الاعتيادي",
-          "DESCRIPTION": "يفضل لأغلب الصور"
-        },
-        "upscayl-lite-4x": {
-          "NAME": "ابسكيل المخفف",
-          "DESCRIPTION": "مناسب لاغلب الصور لاكن اسرع مع بعض خسائر في الجودة"
-        },
-        "remacri-4x": {
-          "NAME": "Remacri (Non-Commercial)",
-          "DESCRIPTION": "للصور الطبيعة اضافة حدة "
-        },
-        "ultramix-balanced-4x": {
-          "NAME": "Ultramix (Non-Commercial)",
-          "DESCRIPTION": "للصور الطبيعية مع توازن في التفاصيل و الحدة"
-        },
-        "ultrasharp-4x": {
-          "NAME": "Ultrasharp (Non-Commercial)",
-          "DESCRIPTION": "للصور الطبيعية مع تركيز على الحدة"
-        },
-        "digital-art-4x": {
-          "NAME": "الرسم الرقمي",
-          "DESCRIPTION": "مناسب للرسم الرقمي"
-        },
-        "high-fidelity-4x": {
-          "NAME": "دقة عالية",
-          "DESCRIPTION": "لكل انواع الصور مع التركيز على واقعية التفاصيل و نعومة الاكساء"
-        }
-      }
-    },
-    "DOUBLE_UPSCAYL": {
-      "TITLE": "تحجيم مزدوج",
-      "DESCRIPTION": "تفعيل هذا الخيار سيقوم بمضاعفة التحجيم , لكن سيسبب ضعف في الاداء بالأخص مع تحجيم 4 اضعاف"
+      "DESCRIPTION": "اختر نموذج الذكاء"
     },
     "OUTPUT_PATH_SELECTION": {
       "TITLE": "الخطوة الثالثة",
-      "MAC_APP_STORE_ALERT": " نظرا لنظام حماية apple ابسكيل يتطلب ان تحدد موقع الخزن في كل مرة\n\nلتخطي هذا يمكنك تحديده من الاعدادات",
       "NOT_SELECTED": "غير محدد",
       "DEFAULT_IMG_PATH": "حفظ في مكان الصورة المحددة",
       "DEFAULT_FOLDER_PATH": "حفظ في نفس مكان المجلد",
@@ -184,18 +127,13 @@
       "LENS_VIEW_TITLE": "وضع المكبرة",
       "SLIDER_VIEW_TITLE": "وضع الشطر",
       "ZOOM_AMOUNT_TITLE": "قوة التكبير",
-      "TOTAL_UPSCAYLS": "مجموع التحجيم",
-      "TOTAL_BATCH_UPSCAYLS": "مجموع الصور المتعددة المحجمة",
-      "TOTAL_IMAGE_UPSCAYLS": "مجموع الصور المحجمة",
-      "TOTAL_DOUBLE_UPSCAYLS": "مجموع التحجيم المزدوج",
-      "AVERAGE_UPSCAYL_TIME": "الوقت المتوسط للتحجيم",
-      "LAST_UPSCAYL_DURATION": "مدة اخر تحجيم",
-      "LAST_USED_AT": "اخر استخدام عند"
-    },
-    "PROGRESS_BAR": {
-      "BATCH_UPSCAYL_IN_PROGRESS_TITLE": "التحجيم المزدوج قيد العمل:",
-      "IN_PROGRESS_TITLE": "القيام ببعض السحر المحجم...",
-      "STOP_BUTTON_TITLE": "أيقاف"
+      "LAST_USED_AT": "اخر استخدام عند",
+      "TOTAL_ENHANCEMENTS": "مجموع التحجيم",
+      "TOTAL_BATCH_ENHANCEMENTS": "مجموع الصور المتعددة المحجمة",
+      "TOTAL_IMAGE_ENHANCEMENTS": "مجموع الصور المحجمة",
+      "TOTAL_TWO_PASS_ENHANCEMENTS": "مجموع التحجيم المزدوج",
+      "AVERAGE_ENHANCEMENT_TIME": "الوقت المتوسط للتحجيم",
+      "LAST_ENHANCEMENT_DURATION": "مدة اخر تحجيم"
     },
     "RESET_BUTTON_TITLE": "اعادة ضبط",
     "RIGHT_PANE_INFO": {
@@ -213,15 +151,19 @@
       "BATCH": {
         "SELECTED_FOLDER_TITLE": "اختر مجلد:",
         "DONE_TITLE": "تم!",
-        "OPEN_UPSCAYLED_FOLDER_TITLE": "افتح مجلد ابسكيل"
+        "OPEN_OUTPUT_FOLDER_TITLE": "افتح مجلد ابسكيل"
       }
     },
     "SLIDER": {
       "ORIGINAL_TITLE": "اصلي",
-      "UPSCAYLED_TITLE": "مُحَجم"
+      "ENHANCED_TITLE": "مُحَجم"
     },
     "DIALOG_BOX": {
       "CLOSE": "أغلاق"
+    },
+    "TWO_PASS": {
+      "TITLE": "تحجيم مزدوج",
+      "DESCRIPTION": "تفعيل هذا الخيار سيقوم بمضاعفة التحجيم , لكن سيسبب ضعف في الاداء بالأخص مع تحجيم 4 اضعاف"
     }
   },
   "ERRORS": {
@@ -277,39 +219,5 @@
       "TITLE": "تحذير البيانات الوصفية",
       "DESCRIPTION": "في بعض الأنظمة، قد لا تكون البيانات الوصفية مرئية في التنسيقات غير JPG. استخدم أدوات خاصة لعرض البيانات الوصفية إذا لزم الأمر."
     }
-  },
-  "UPSCAYL_CLOUD": {
-    "COMING_SOON": "قادم قريبا!",
-    "CATCHY_PHRASE_1": "لا مزيد من خطأ, مشاكل هاردوير, ولا مزيد من الانتظار لوقت طويل",
-    "CATCHY_PHRASE_2": "🌐 استعمل ابسكيل في اي مكان وزمان\n☁️ لا تحتاج الى وحدة معالجة رسومd\n👩 تحسين جودة الوجوه\n🦋 اكثر من 10 نماذج\n🏎 اسرع بـ5 مرات على تطبيق ابسكيل\n🎞 تحجيم الفيديوهات\n💰 للاستخدام التجاري\n😴 حُجًم خلال نومك",
-    "ALREADY_REGISTERED_ALERT": "شكرا لك {name}! يبدو ان بريدك مسجل بالفعل :D اذا كان مشكلة في هذا تواصل معنا",
-    "ADD_SUCCESS": "شكرا لانضمامك في قائمة الانتظار! سنرسل لك اشعارا حين توفر التخزين السحابية",
-    "INCORRECT_FIELDS_ALERT": "يرجا ملى جميع الحقول بشكل صحيح",
-    "JOIN_WAITLIST": "انظم لقائمة الانتظار",
-    "DONT_SHOW_AGAIN": "لا تعرض هذا مجددا"
-  },
-  "ONBOARDING_DIALOG": {
-    "NEXT_BUTTON_TITLE": "التالي",
-    "BACK_BUTTON_TITLE": "رجوع",
-    "GET_STARTED_BUTTON_TITLE": "أبداء",
-    "SETTINGS_NOTE": "يمكنك تغيير هذه الاعدادات في اي وقت",
-    "STEP_1": {
-      "TITLE": "مرحبا بك في ابسكيل🎉",
-      "DESCRIPTION": "لنبدأ بخطوات بسيطة"
-    },
-    "STEP_2": {
-      "TITLE": "اختر تخصيصاتك 🎨",
-      "DESCRIPTION": "اضبط اعداداتك."
-    },
-    "STEP_3": {
-      "TITLE": "كيف استعمل ابسكيل ؟ 🚀",
-      "DESCRIPTION": "شاهد هذا الفديو القصير لتتعلم بعض الميزات."
-    },
-    "STEP_4": {
-      "TITLE": "انت جاهز! 🎉",
-      "DESCRIPTION": "انت مستعد لاستخدام ابسكيل!"
-    }
   }
 }
-
-

@@ -205,27 +205,29 @@
   animation: animate-step-in 0.6s cubic-bezier(0.07, 0.43, 0.02, 1);
 }
 
-[data-theme="upscayl"] .btn {
+[data-theme="scaling-law"] .btn {
   @apply h-10 !min-h-min px-3 py-2 font-medium normal-case;
 }
 
-[data-theme="upscayl"] input[type="range"] {
+[data-theme="scaling-law"] input[type="range"] {
   @apply rounded-full;
 }
 
-[data-theme="upscayl"] .react-select-container .react-select__control {
+[data-theme="scaling-law"] .react-select-container .react-select__control {
   @apply h-10 cursor-pointer rounded-btn !border-0 !border-none !border-transparent bg-primary shadow-none;
 }
 
-[data-theme="upscayl"] .react-select-container .react-select__single-value {
+[data-theme="scaling-law"] .react-select-container .react-select__single-value {
   @apply font-medium normal-case text-primary-content;
 }
 
-[data-theme="upscayl"] .react-select-container .react-select__input-container {
+[data-theme="scaling-law"]
+  .react-select-container
+  .react-select__input-container {
   @apply text-xs font-medium normal-case text-primary-content;
 }
 
-[data-theme="upscayl"] .react-select-container .react-select__menu {
+[data-theme="scaling-law"] .react-select-container .react-select__menu {
   @apply rounded-lg bg-primary p-1 font-medium normal-case;
 }
 

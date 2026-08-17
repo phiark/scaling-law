@@ -1,4 +1,2 @@
-import { getPlatform } from "./get-device-specs";
-
-const slash: string = getPlatform() === "win" ? "\\" : "/";
+const slash = "/";
 export default slash;

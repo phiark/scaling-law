@@ -31,16 +31,12 @@ export function CustomModelsFolderSelect({
       <button
         className="btn btn-primary"
         onClick={async () => {
-          const customModelPath = await window.electron.invoke(
+          const customModelPath = await window.electron.invoke<string | null>(
             ELECTRON_COMMANDS.SELECT_CUSTOM_MODEL_FOLDER,
           );
 
           if (customModelPath !== null) {
             setCustomModelsPath(customModelPath);
-            window.electron.send(
-              ELECTRON_COMMANDS.GET_MODELS_LIST,
-              customModelPath,
-            );
           } else {
             setCustomModelsPath("");
           }

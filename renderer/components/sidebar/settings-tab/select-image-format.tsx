@@ -1,10 +1,11 @@
 import { translationAtom } from "@/atoms/translations-atom";
 import { useAtomValue } from "jotai";
+import { ImageFormat } from "@/lib/valid-formats";
 
 type ImageFormatSelectProps = {
   batchMode: boolean;
-  saveImageAs: string;
-  setExportType: (arg: string) => void;
+  saveImageAs: ImageFormat;
+  setExportType: (arg: ImageFormat) => void;
 };
 
 export function SelectImageFormat({

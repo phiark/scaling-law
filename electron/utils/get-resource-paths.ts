@@ -1,5 +1,4 @@
 import { join, dirname, resolve } from "path";
-import { getPlatform } from "./get-device-specs";
 import isDev from "electron-is-dev";
 import { app } from "electron";
 
@@ -12,7 +11,7 @@ import { app } from "electron";
 const appRootDir = app.getAppPath();
 
 const binariesPath = isDev
-  ? join(appRootDir, "resources", getPlatform()!, "bin")
+  ? join(appRootDir, "resources", "mac", "bin")
   : join(dirname(appRootDir), "bin");
 
 const execPath = resolve(join(binariesPath, `./upscayl-bin`));

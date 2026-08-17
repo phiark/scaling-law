@@ -3,20 +3,12 @@
 import { ipcRenderer } from "electron";
 import os from "os";
 
-export const getPlatform = () => {
-  switch (os.platform()) {
-    case "aix":
-    case "freebsd":
-    case "linux":
-    case "openbsd":
-    case "android":
-      return "linux";
-    case "darwin":
-    case "sunos":
-      return "mac";
-    case "win32":
-      return "win";
+export const getPlatform = (): "mac" => {
+  if (os.platform() !== "darwin") {
+    throw new Error("This application supports macOS only.");
   }
+
+  return "mac";
 };
 
 export const getArch = () => {

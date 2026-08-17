@@ -7,13 +7,23 @@ exports.default = async function notarizing(context) {
     return;
   }
 
-  const appName = context.packager.appInfo.productFilename;
-
-  return await notarize({
-    appBundleId: "org.upscayl.Upscayl",
-    appPath: `${appOutDir}/${appName}.app`,
+  const credentials = {
     appleId: process.env.APPLEID,
     appleIdPassword: process.env.APPLEIDPASS,
     teamId: process.env.TEAMID,
+  };
+  if (Object.values(credentials).some((value) => !value)) {
+    console.log(
+      "Skipping notarization because Apple notarization credentials are not configured.",
+    );
+    return;
+  }
+
+  const appName = context.packager.appInfo.productFilename;
+
+  return await notarize({
+    appBundleId: "io.github.phiark.scalinglaw",
+    appPath: `${appOutDir}/${appName}.app`,
+    ...credentials,
   });
 };

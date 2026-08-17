@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "repository": "https://github.com/upscayl/upscayl-ncnn",
+  "releaseTag": "inherited-unpinned",
+  "releaseUrl": "https://github.com/upscayl/upscayl-ncnn/releases",
+  "assetUrl": "inherited from the Upscayl source snapshot",
+  "sha256": "6cd3485f42e7561305670d7a7134c8364070c8c5b51effb766801f3734ddcd25",
+  "updatedAt": "2026-08-17T00:00:00Z",
+  "releaseNote": "Refresh with update_ncnn_runtime.sh before the first public binary release to pin an exact upstream tag and asset URL."
+}

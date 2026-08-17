@@ -1,19 +1,14 @@
 {
-  "TITLE": "Upscayl",
-  "INTRO": "¡Presentamos Upscayl Cloud!",
+  "TITLE": "Scaling Law",
   "HEADER": {
     "GITHUB_BUTTON_TITLE": "Danos una estrella en GitHub 😁",
     "DESCRIPTION": "Aumentador de imágenes con AI"
   },
-  "FOOTER": {
-    "NEWS_TITLE": "NOTICIAS DE UPSCAYL",
-    "COPYRIGHT": "Copyright ©",
-    "TITLE": "Por ",
-    "LINK_TITLE": "El equipo de Upscayl"
-  },
   "SETTINGS": {
     "TITLE": "Ajustes",
-    "CHANGE_LANGUAGE": { "TITLE": "Cambiar idioma" },
+    "CHANGE_LANGUAGE": {
+      "TITLE": "Cambiar idioma"
+    },
     "IMAGE_COMPRESSION": {
       "TITLE": "Compresión de imagen",
       "DESCRIPTION": "La compresión PNG es sin pérdida, por lo que puede que no reduzca el tamaño del archivo significativamente y los valores de compresión más altos podrían afectar el rendimiento. La compresión JPG y WebP es con pérdida."
@@ -29,14 +24,9 @@
       "RESTART": "REQUIERE REINICIO",
       "DESCRIPTION": "Usa un ancho personalizado para las imágenes de salida. La altura se ajustará automáticamente. Al habilitar esto, se anulará la configuración de escala."
     },
-    "DONATE": {
-      "DESCRIPTION": "Si te gusta lo que hacemos :)",
-      "BUTTON_TITLE": "💎 DONAR"
-    },
     "GPU_ID_INPUT": {
       "TITLE": "ID de GPU",
-      "DESCRIPTION": "Por favor, lee la documentación de Upscayl para más información.",
-      "ADDITIONAL_DESCRIPTION": "Habilita el modo de rendimiento en Windows para obtener mejores resultados."
+      "DESCRIPTION": "Por favor, lee la documentación de Scaling Law para más información."
     },
     "IMAGE_FORMAT": {
       "TITLE": "GUARDAR IMAGEN COMO",
@@ -54,7 +44,7 @@
     },
     "IMAGE_SCALE": {
       "TITLE": "Escala de imagen",
-      "DESCRIPTION": "Cualquier cosa por encima de 4X (excepto 16X Double Upscayl) solo redimensiona la imagen y no usa aumento con IA.",
+      "DESCRIPTION": "Cualquier valor por encima de 4X (excepto 16X con doble procesamiento) solo redimensiona la imagen y no usa mejora con IA.",
       "WARNING": "¡Cualquier cosa por encima de 5X puede causar problemas de rendimiento en algunos dispositivos!",
       "ADDITIONAL_WARNING": "¡Esto puede causar problemas de rendimiento en algunos dispositivos!"
     },
@@ -65,29 +55,21 @@
     },
     "OVERWRITE_TOGGLE": {
       "TITLE": "SOBREESCRIBIR AUMENTO ANTERIOR",
-      "DESCRIPTION": "Si está habilitado, Upscayl procesará la imagen de nuevo en lugar de cargarla directamente."
+      "DESCRIPTION": "Si está habilitado, Scaling Law procesará la imagen de nuevo en lugar de cargarla directamente."
     },
     "RESET_SETTINGS": {
-      "BUTTON_TITLE": "REINICIAR UPSCAYL",
-      "ALERT": "Upscayl ha sido reiniciado. Por favor, reinicia la aplicación."
+      "BUTTON_TITLE": "REINICIAR Scaling Law",
+      "ALERT": "Scaling Law ha sido reiniciado. Por favor, reinicia la aplicación."
     },
     "SAVE_OUTPUT_FOLDER": {
       "TITLE": "GUARDAR CARPETA DE SALIDA",
       "DESCRIPTION": "Si está habilitado, la carpeta de salida se recordará entre sesiones."
     },
-    "AUTO_UPDATE": {
-      "TITLE": "ACTUALIZACIÓN AUTOMÁTICA DE UPSCAYL",
-      "DESCRIPTION": "Si está habilitado, la aplicación buscará nuevas actualizaciones y te notificará."
-    },
-    "ENABLE_CONTRIBUTION": {
-      "TITLE": "AYUDA A MEJORAR UPSCAYL",
-      "DESCRIPTION": "Si está habilitado, Upscayl recopilará datos de uso anónimos para mejorar la interfaz y las características de la aplicación."
-    },
     "THEME": {
-      "TITLE": "TEMA DE UPSCAYL"
+      "TITLE": "TEMA DE Scaling Law"
     },
     "LANGUAGE": {
-      "TITLE": "IDIOMA DE UPSCAYL"
+      "TITLE": "IDIOMA DE Scaling Law"
     },
     "CUSTOM_TILE_SIZE": {
       "TITLE": "TAMAÑO DE MOSAICO PERSONALIZADO",
@@ -95,7 +77,7 @@
     },
     "TURN_OFF_NOTIFICATIONS": {
       "TITLE": "APAGAR NOTIFICACIONES",
-      "DESCRIPTION": "Si está habilitado, Upscayl no enviará notificaciones del sistema al tener éxito o fallar."
+      "DESCRIPTION": "Si está habilitado, Scaling Law no enviará notificaciones del sistema al tener éxito o fallar."
     },
     "SUPPORT": {
       "TITLE": "¿Tienes problemas?",
@@ -111,7 +93,7 @@
     }
   },
   "APP": {
-    "TITLE": "Upscayl",
+    "TITLE": "Scaling Law",
     "BATCH_MODE": {
       "TITLE": "Aumento por lotes",
       "DESCRIPTION": "Esto te permitirá aumentar todas las imágenes en una carpeta a la vez"
@@ -123,50 +105,10 @@
     },
     "MODEL_SELECTION": {
       "TITLE": "Paso 2",
-      "DESCRIPTION": "Seleccionar modelo de IA",
-      "IMPORTED_CUSTOM_MODELS": "Modelos personalizados importados",
-      "BEFORE": "Antes",
-      "AFTER": "Después",
-      "ZOOM": "Zoom",
-      "MODELS": {
-        "upscayl-standard-4x": {
-          "NAME": "Upscayl Estándar",
-          "DESCRIPTION": "Adecuado para la mayoría de las imágenes."
-        },
-        "upscayl-lite-4x": {
-          "NAME": "Upscayl Lite",
-          "DESCRIPTION": "Adecuado para la mayoría de las imágenes. Aumento de velocidad alta con mínima pérdida de calidad."
-        },
-        "remacri-4x": {
-          "id": "remacri-4x",
-          "NAME": "Remacri (No Comercial)",
-          "DESCRIPTION": "Para imágenes naturales. Añade nitidez y detalle. No uso comercial."
-        },
-        "ultramix-balanced-4x": {
-          "NAME": "Ultramix (No Comercial)",
-          "DESCRIPTION": "Para imágenes naturales con un equilibrio de nitidez y detalle."
-        },
-        "ultrasharp-4x": {
-          "NAME": "Ultranítido (No Comercial)",
-          "DESCRIPTION": "Para imágenes naturales con un enfoque en la nitidez."
-        },
-        "digital-art-4x": {
-          "NAME": "Arte Digital",
-          "DESCRIPTION": "Para arte digital e ilustraciones."
-        },
-        "high-fidelity-4x": {
-          "NAME": "Alta Fidelidad",
-          "DESCRIPTION": "Para todo tipo de imágenes con un enfoque en detalles realistas y texturas suaves."
-        }
-      }
-    },
-    "DOUBLE_UPSCAYL": {
-      "TITLE": "Doble Upscayl",
-      "DESCRIPTION": "Habilita esta opción para realizar dos aumentos en una imagen. Ten en cuenta que esto puede causar un aumento significativo en el tiempo de procesamiento y posiblemente problemas de rendimiento para escalas superiores a 4X."
+      "DESCRIPTION": "Seleccionar modelo de IA"
     },
     "OUTPUT_PATH_SELECTION": {
       "TITLE": "Paso 3",
-      "MAC_APP_STORE_ALERT": "Debido a las restricciones de seguridad de la MacOS App Store, Upscayl requiere que selecciones una carpeta de salida cada vez que lo inicies.\n\nPara evitar esto, puedes guardar permanentemente una carpeta de salida predeterminada en la pestaña 'Ajustes' de Upscayl.",
       "NOT_SELECTED": "No seleccionado",
       "DEFAULT_IMG_PATH": "Ruta predeterminada de la imagen",
       "DEFAULT_FOLDER_PATH": "Ruta predeterminada de la carpeta",
@@ -177,7 +119,7 @@
       "FROM_TITLE": "Aumentar desde ",
       "TO_TITLE": " a ",
       "NO_OUTPUT_FOLDER_ALERT": "Por favor, selecciona primero una carpeta de salida",
-      "START_BUTTON_TITLE": "Upscayl 🚀",
+      "START_BUTTON_TITLE": "Aumentar 🚀",
       "IN_PROGRESS_BUTTON_TITLE": "Aumentando ⏳"
     },
     "MORE_OPTIONS_DRAWER": {
@@ -185,18 +127,13 @@
       "LENS_VIEW_TITLE": "Vista de lente",
       "SLIDER_VIEW_TITLE": "Vista de deslizador",
       "ZOOM_AMOUNT_TITLE": "Cantidad de zoom",
-      "TOTAL_UPSCAYLS": "Total de aumentos",
-      "TOTAL_BATCH_UPSCAYLS": "Total de aumentos por lotes",
-      "TOTAL_IMAGE_UPSCAYLS": "Total de imágenes aumentadas",
-      "TOTAL_DOUBLE_UPSCAYLS": "Total de dobles aumentos",
-      "AVERAGE_UPSCAYL_TIME": "Tiempo promedio de aumento",
-      "LAST_UPSCAYL_DURATION": "Duración del último aumento",
-      "LAST_USED_AT": "Último uso"
-    },
-    "PROGRESS_BAR": {
-      "BATCH_UPSCAYL_IN_PROGRESS_TITLE": "Aumento por lotes en progreso:",
-      "IN_PROGRESS_TITLE": "Haciendo la magia de Upscayl...",
-      "STOP_BUTTON_TITLE": "DETENER"
+      "LAST_USED_AT": "Último uso",
+      "TOTAL_ENHANCEMENTS": "Total de aumentos",
+      "TOTAL_BATCH_ENHANCEMENTS": "Total de aumentos por lotes",
+      "TOTAL_IMAGE_ENHANCEMENTS": "Total de imágenes aumentadas",
+      "TOTAL_TWO_PASS_ENHANCEMENTS": "Total de dobles aumentos",
+      "AVERAGE_ENHANCEMENT_TIME": "Tiempo promedio de aumento",
+      "LAST_ENHANCEMENT_DURATION": "Duración del último aumento"
     },
     "RESET_BUTTON_TITLE": "Restablecer",
     "RIGHT_PANE_INFO": {
@@ -214,15 +151,19 @@
       "BATCH": {
         "SELECTED_FOLDER_TITLE": "Carpeta seleccionada:",
         "DONE_TITLE": "¡Todo listo!",
-        "OPEN_UPSCAYLED_FOLDER_TITLE": "Abrir carpeta con imágenes aumentadas"
+        "OPEN_OUTPUT_FOLDER_TITLE": "Abrir carpeta con imágenes aumentadas"
       }
     },
     "SLIDER": {
       "ORIGINAL_TITLE": "Original",
-      "UPSCAYLED_TITLE": "Aumentado"
+      "ENHANCED_TITLE": "Aumentado"
     },
     "DIALOG_BOX": {
       "CLOSE": "Cerrar"
+    },
+    "TWO_PASS": {
+      "TITLE": "Doble aumento",
+      "DESCRIPTION": "Habilita esta opción para realizar dos aumentos en una imagen. Ten en cuenta que esto puede causar un aumento significativo en el tiempo de procesamiento y posiblemente problemas de rendimiento para escalas superiores a 4X."
     }
   },
   "ERRORS": {
@@ -244,7 +185,7 @@
     },
     "EXCEPTION_ERROR": {
       "TITLE": "Error de excepción",
-      "DESCRIPTION": "Upscayl encontró un error. Es posible que el binario de Upscayl no haya ejecutado los comandos correctamente. Intenta revisar los registros para ver si obtienes alguna información. Puedes publicar un problema en el repositorio de GitHub de Upscayl para obtener más ayuda."
+      "DESCRIPTION": "Scaling Law encontró un error. Es posible que el binario de Scaling Law no haya ejecutado los comandos correctamente. Intenta revisar los registros para ver si obtienes alguna información. Puedes publicar un problema en el repositorio de GitHub de Scaling Law para obtener más ayuda."
     },
     "GENERIC_ERROR": {
       "TITLE": "Error"
@@ -277,38 +218,6 @@
     "METADATA_FORMAT": {
       "TITLE": "Advertencia de metadatos",
       "DESCRIPTION": "En algunos sistemas, los metadatos pueden no ser visibles en formatos distintos a JPG. Usa herramientas específicas para ver los metadatos si es necesario."
-    }
-  },
-  "UPSCAYL_CLOUD": {
-    "COMING_SOON": "¡Próximamente!",
-    "CATCHY_PHRASE_1": "¡No más errores, problemas de hardware, compromisos de calidad o largos tiempos de carga!",
-    "CATCHY_PHRASE_2": "🌐 Aumenta en cualquier lugar, en cualquier momento, en cualquier dispositivo\n☁️ No se requiere tarjeta gráfica ni hardware\n👩 Mejora de rostros\n🦋 Más de 10 modelos para elegir\n🏎 5 veces más rápido que Upscayl Desktop\n🎞 Aumento de videos\n💰 Uso comercial\n😴 Aumenta mientras duermes",
-    "ALREADY_REGISTERED_ALERT": "¡Gracias {name}! Parece que tu correo electrónico ya ha sido registrado :D Si no es así, por favor intenta de nuevo.",
-    "ADD_SUCCESS": "¡Gracias por unirte a la lista de espera! Te notificaremos cuando Upscayl Cloud esté listo para ti.",
-    "INCORRECT_FIELDS_ALERT": "Por favor, completa todos los campos correctamente.",
-    "JOIN_WAITLIST": "Únete a la lista de espera",
-    "DONT_SHOW_AGAIN": "NO MOSTRAR DE NUEVO"
-  },
-  "ONBOARDING_DIALOG": {
-    "NEXT_BUTTON_TITLE": "Siguiente",
-    "BACK_BUTTON_TITLE": "Atrás",
-    "GET_STARTED_BUTTON_TITLE": "Comenzar",
-    "SETTINGS_NOTE": "Siempre puedes cambiar estos ajustes más tarde.",
-    "STEP_1": {
-      "TITLE": "Bienvenido a Upscayl 🎉",
-      "DESCRIPTION": "Vamos a empezar con unos pocos pasos rápidos."
-    },
-    "STEP_2": {
-      "TITLE": "Elige tus preferencias 🎨",
-      "DESCRIPTION": "Configura tus ajustes iniciales."
-    },
-    "STEP_3": {
-      "TITLE": "¿Cómo uso Upscayl? 🚀",
-      "DESCRIPTION": "Mira este breve video para aprender sobre las nuevas características."
-    },
-    "STEP_4": {
-      "TITLE": "¡Todo listo! 🎉",
-      "DESCRIPTION": "¡Estás listo para empezar a aumentar imágenes con Upscayl!"
     }
   }
 }
