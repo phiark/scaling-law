@@ -16,11 +16,6 @@ export function InputGpuId({ gpuId, handleGpuIdChange }) {
       <p className="text-xs text-base-content/80">
         {t("SETTINGS.GPU_ID_INPUT.DESCRIPTION")}
       </p>
-      {window.electron.platform === "win" && (
-        <p className="text-xs text-base-content/80">
-          {t("SETTINGS.GPU_ID_INPUT.ADDITIONAL_DESCRIPTION")}
-        </p>
-      )}
       <input
         type="text"
         placeholder="Type here"

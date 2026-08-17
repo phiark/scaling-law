@@ -27,7 +27,7 @@ const createMainWindow = () => {
       webSecurity: false,
       preload: join(__dirname, "preload.js"),
     },
-    titleBarStyle: getPlatform() === "mac" ? "hiddenInset" : "default",
+    titleBarStyle: "hiddenInset",
   });
 
   const url = electronIsDev

@@ -5,7 +5,6 @@ import { CustomModelsFolderSelect } from "./select-custom-models-folder";
 import { LogArea } from "./log-area";
 import { SelectImageScale } from "./select-image-scale";
 import { SelectImageFormat } from "./select-image-format";
-import { DonateButton } from "./donate-button";
 import React, { useState } from "react";
 import { useAtom, useAtomValue } from "jotai";
 import { customModelsPathAtom, scaleAtom } from "@/atoms/user-settings-atom";
@@ -84,29 +83,6 @@ function SettingsTab({
     }, 2000);
   };
 
-  const sendToTermbin = async (logData: string[]) => {
-    try {
-      const response = await fetch("https://termbin.com:9999/", {
-        method: "POST",
-        body: logData.join("\n"),
-      });
-
-      if (!response.ok) {
-        throw new Error("Network response was not ok");
-      }
-
-      const url = await response.text();
-      return url.trim();
-    } catch (error) {
-      console.error("Error sending to termbin:", error);
-      throw error;
-    }
-  };
-
-  const upscaylVersion = navigator?.userAgent?.match(
-    /Upscayl\/([\d\.]+\d+)/,
-  )[1];
-
   function disableScrolling() {
     if (timeoutId !== null) {
       clearTimeout(timeoutId);
@@ -144,25 +120,18 @@ function SettingsTab({
         <p>{t("SETTINGS.SUPPORT.TITLE")}</p>
         <a
           className="btn btn-primary"
-          href="https://docs.upscayl.org/"
+          href="https://github.com/phiark/scaling-law/tree/main/docs"
           target="_blank"
         >
           {t("SETTINGS.SUPPORT.DOCS_BUTTON_TITLE")}
         </a>
-        {FEATURE_FLAGS.APP_STORE_BUILD && (
-          <button
-            className="btn btn-primary"
-            onClick={async () => {
-              const systemInfo = await window.electron.getSystemInfo();
-              const appVersion = await window.electron.getAppVersion();
-              const mailToUrl = `mailto:support@upscayl.org?subject=Upscayl%20Issue%3A%20%3CWRITE%20HERE%3E&body=Hi%20Nayam!%0AI'm%20having%20an%20issue%20with%20Upscayl%20${appVersion}%0A%0A%3CPLEASE%20DESCRIBE%20ISSUE%20HERE%3E%0A%0A---%0ALOGS%3A%0A${logData.join("\n")}%0A%0ADEVICE%20DETAILS%3A%20${JSON.stringify(systemInfo)}`;
-              window.open(mailToUrl, "_blank");
-            }}
-          >
-            {t("SETTINGS.SUPPORT.EMAIL_BUTTON_TITLE")}
-          </button>
-        )}
-        {!FEATURE_FLAGS.APP_STORE_BUILD && <DonateButton />}
+        <a
+          className="btn btn-primary"
+          href="https://github.com/phiark/scaling-law/issues/new/choose"
+          target="_blank"
+        >
+          Report an issue
+        </a>
       </div>
 
       <LogArea
@@ -182,9 +151,12 @@ function SettingsTab({
         saveImageAs={saveImageAs}
         setExportType={setExportType}
       />
-      
+
       {/* COPY METADATA TOGGLE */}
-      <CopyMetadataToggle saveImageAs={saveImageAs} setExportType={setExportType} />
+      <CopyMetadataToggle
+        saveImageAs={saveImageAs}
+        setExportType={setExportType}
+      />
 
       {/* IMAGE SCALE */}
       <SelectImageScale scale={scale} setScale={setScale} />

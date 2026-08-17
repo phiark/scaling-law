@@ -8,7 +8,7 @@
     "email": "nayam.emikx@aleeas.com",
     "url": "https://github.com/NayamAmarshe"
   },
-  "homepage": "https://github.com/TGS963/upscayl",
+  "homepage": "https://github.com/phiark/scaling-law",
   "contributors": [
     {
       "name": "Nayam Amarshe",
@@ -23,16 +23,15 @@
   ],
   "email": "nayam.emikx@aleeas.com",
   "license": "AGPL-3.0",
-  "description": "Upscayl - Free and Open Source AI Image Upscaler",
+  "description": "A macOS-only distribution of the Upscayl AI image upscaler",
   "keywords": [
     "AI",
     "Upscaler",
     "Image Upscale",
-    "Linux image upscale",
+    "macOS image upscale",
     "Topaz Gigapixel",
-    "Linux",
-    "KDE",
-    "Gnome"
+    "macOS",
+    "Apple Silicon"
   ],
   "main": "export/electron/index.js",
   "scripts": {
@@ -41,27 +40,17 @@
     "dev": "tsc && electron .",
     "build": "tsc && npm run validate-schema && next build renderer",
     "tsc": "tsc",
-    "pack-app": "tsc && npm run build && electron-builder --dir",
-    "dist": "tsc && npm run build && cross-env DEBUG=* electron-builder",
-    "dist:appimage": "tsc && npm run build && cross-env DEBUG=* electron-builder build -l AppImage",
-    "dist:flatpak": "tsc && npm run build && cross-env DEBUG=* electron-builder build -l flatpak",
-    "dist:deb": "tsc && npm run build && cross-env DEBUG=* electron-builder build -l deb",
-    "dist:rpm": "tsc && npm run build && cross-env DEBUG=* electron-builder build -l rpm",
-    "dist:zip": "tsc && npm run build && cross-env DEBUG=* electron-builder build -l zip",
+    "pack-app": "tsc && npm run build && electron-builder --mac --universal --dir",
+    "dist": "npm run dist:mac",
     "dist:mac-zip": "tsc && npm run build && electron-builder build -m --universal",
     "dist:dmg": "tsc && npm run build && electron-builder build -m dmg",
-    "dist:msi": "tsc && npm run build && cross-env DEBUG=* electron-builder build -w nsis",
-    "dist:pkg": "tsc && npm run build && cross-env DEBUG=* electron-builder build -m pkg",
+    "dist:pkg": "tsc && npm run build && electron-builder build -m pkg",
     "dist:mac": "tsc && npm run build && electron-builder --mac --universal",
     "dist:mac-dev": "tsc && npm run build && electron-builder --mac --arm64 -c mac-dev.json",
     "dist:mac-arm64": "tsc && npm run build && electron-builder --mac --arm64",
     "dist:mas": "npm run enable-store && tsc && npm run build && electron-builder --mac mas --universal -c mas.json && npm run disable-store",
     "dist:mas-dev": "npm run enable-store && tsc && npm run build && electron-builder --mac mas-dev --universal -c mas-dev.json && npm run disable-store",
-    "dist:win": "tsc && npm run build && electron-builder --win",
-    "dist:linux": "tsc && npm run build && electron-builder --linux",
-    "publish-app": "tsc && npm run build && electron-builder -wlm --publish always",
-    "publish-linux-app": "tsc && npm run build && electron-builder -l --publish always",
-    "publish-win-app": "tsc && npm run build && electron-builder -w --publish always",
+    "publish-app": "npm run publish-mac-universal-app",
     "publish-mac-universal-app": "tsc && npm run build && electron-builder --mac --universal --publish always",
     "publish-mac-app": "tsc && npm run build && electron-builder --mac --x64 --publish always",
     "publish-mac-arm-app": "tsc && npm run build && electron-builder --mac --arm64 --publish always",
@@ -73,7 +62,7 @@
   "build": {
     "productName": "Upscayl",
     "appId": "org.upscayl.Upscayl",
-    "artifactName": "${name}-${version}-${os}.${ext}",
+    "artifactName": "${name}-${version}-mac.${ext}",
     "afterSign": "./notarize.js",
     "asar": true,
     "asarUnpack": [
@@ -81,7 +70,7 @@
     ],
     "extraFiles": [
       {
-        "from": "resources/${os}/bin",
+        "from": "resources/mac/bin",
         "to": "resources/bin",
         "filter": [
           "**/*"
@@ -166,41 +155,14 @@
         }
       ]
     },
-    "linux": {
-      "target": [
-        "AppImage",
-        "zip",
-        "deb",
-        "rpm"
-      ],
-      "maintainer": "Nayam Amarshe <simplelogin-newsletter.j1zez@aleeas.com>",
-      "category": "Graphics;2DGraphics;RasterGraphics;ImageProcessing;",
-      "synopsis": "AI Image Upscaler",
-      "description": "Free and Open Source AI Image Upscaler",
-      "icon": "resources/icons/"
-    },
-    "win": {
-      "publisherName": "Upscayl Team",
-      "target": [
-        "nsis",
-        "zip"
-      ],
-      "icon": "build/icon.png"
-    },
-    "nsis": {
-      "allowToChangeInstallationDirectory": true,
-      "oneClick": false,
-      "allowElevation": true,
-      "perMachine": true
-    },
     "files": [
       "export",
       "renderer/out"
     ],
     "publish": {
       "provider": "github",
-      "owner": "upscayl",
-      "repo": "upscayl"
+      "owner": "phiark",
+      "repo": "scaling-law"
     }
   },
   "devDependencies": {
@@ -211,7 +173,6 @@
     "@types/react-dom": "^18.0.11",
     "ajv": "^6.12.6",
     "autoprefixer": "^10.4.20",
-    "cross-env": "^7.0.3",
     "daisyui": "^4.12.23",
     "electron": "^33.2.1",
     "electron-builder": "^25.1.8",

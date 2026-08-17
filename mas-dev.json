@@ -2,11 +2,11 @@
   "appId": "org.upscayl.Upscayl",
   "afterSign": "./notarize.js",
   "asar": true,
-  "artifactName": "${name}-${version}-${os}.${ext}",
+  "artifactName": "${name}-${version}-mac.${ext}",
   "asarUnpack": ["**/node_modules/sharp/**/*"],
   "extraFiles": [
     {
-      "from": "resources/${os}/bin",
+      "from": "resources/mac/bin",
       "to": "resources/bin",
       "filter": ["**/*"]
     },

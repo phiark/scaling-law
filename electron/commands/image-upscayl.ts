@@ -20,7 +20,6 @@ import getFilenameFromPath from "../../common/get-file-name";
 import decodePath from "../../common/decode-path";
 import getDirectoryFromPath from "../../common/get-directory-from-path";
 import { MODELS } from "../../common/models-list";
-import { getPlatform } from "../utils/get-device-specs";
 import { copyMetadata } from "../utils/copy-metadata";
 
 const imageUpscayl = async (event, payload: ImageUpscaylPayload) => {
@@ -62,18 +61,10 @@ const imageUpscayl = async (event, payload: ImageUpscaylPayload) => {
 
   // Check if filename is too long
   if (outFile.length >= 255) {
-    if (getPlatform() === "win") {
-      logit("Filename too long for Windows.");
-      mainWindow.webContents.send(
-        ELECTRON_COMMANDS.UPSCAYL_ERROR,
-        "The filename exceeds the maximum path length allowed by Windows. Please shorten the filename or choose a different save location.",
-      );
-    } else {
-      mainWindow.webContents.send(
-        ELECTRON_COMMANDS.UPSCAYL_WARNING,
-        "The output filename exceeds 255 characters, which is over the max path length allowed by Windows, though your OS supports it. Please consider shortening the filename next time.",
-      );
-    }
+    mainWindow.webContents.send(
+      ELECTRON_COMMANDS.UPSCAYL_WARNING,
+      "The output path is unusually long. If saving fails, shorten the filename or choose a different folder.",
+    );
   }
 
   // UPSCALE

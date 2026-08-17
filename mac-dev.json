@@ -6,7 +6,7 @@
   "asarUnpack": ["**/node_modules/sharp/**/*", "**/node_modules/@img/**/*"],
   "extraFiles": [
     {
-      "from": "resources/${os}/bin",
+      "from": "resources/mac/bin",
       "to": "resources/bin",
       "filter": ["**/*"]
     },

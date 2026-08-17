@@ -117,7 +117,10 @@ const Home = () => {
               >
                 {t("ERRORS.COPY_ERROR.TITLE")}
               </ToastAction>
-              <a href="https://docs.upscayl.org/" target="_blank">
+              <a
+                href="https://github.com/phiark/scaling-law/tree/main/docs"
+                target="_blank"
+              >
                 <ToastAction altText={t("ERRORS.OPEN_DOCS_TITLE")}>
                   {t("ERRORS.OPEN_DOCS_BUTTON_TITLE")}
                 </ToastAction>
@@ -141,7 +144,10 @@ const Home = () => {
               >
                 {t("ERRORS.COPY_ERROR.TITLE")}
               </ToastAction>
-              <a href="https://docs.upscayl.org/" target="_blank">
+              <a
+                href="https://github.com/phiark/scaling-law/tree/main/docs"
+                target="_blank"
+              >
                 <ToastAction altText={t("ERRORS.OPEN_DOCS_TITLE")}>
                   {t("ERRORS.OPEN_DOCS_BUTTON_TITLE")}
                 </ToastAction>

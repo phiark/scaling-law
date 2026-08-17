@@ -1,43 +1,31 @@
 #!/bin/bash
 
-# Step 1: Fetch JSON from GitHub API and get assets_url
-assets_url=$(curl -s https://api.github.com/repos/upscayl/upscayl-ncnn/releases/latest | jq -r '.assets_url')
+set -euo pipefail
 
-# Step 2: Loop through each asset and download the files
-curl -s $assets_url | jq -r '.[] | .browser_download_url' | while read -r download_url; do
-    filename=$(basename $download_url)
-    echo "Downloading $filename..."
-    curl -LO $download_url
-done
+release_api="https://api.github.com/repos/upscayl/upscayl-ncnn/releases/latest"
+assets_url=$(curl --fail --silent --show-error "$release_api" | jq -r '.assets_url')
+download_url=$(
+  curl --fail --silent --show-error "$assets_url" |
+    jq -r '[.[] | select(.name | test("macos.*\\.zip$"; "i"))][0].browser_download_url'
+)
 
-# Step 3: Extract downloaded ZIP files to a specific folder
-mkdir -p extracted_files
-for file in *.zip; do
-    echo "Extracting $file..."
-    unzip -q $file -d extracted_files
-done
+if [[ -z "$download_url" || "$download_url" == "null" ]]; then
+  echo "No macOS backend archive found in the latest release." >&2
+  exit 1
+fi
 
-# Step 4: Move files to respective folders
-for folder in extracted_files/upscayl-bin-*; do
-	if [[ -d $folder ]]; then
-		platform=$(echo "extracted_files/$folder" | cut -d '-' -f 5)
-		echo "Moving files in $folder to $platform folder..."
-		if [[ "$platform" == "linux" ]]; then
-			cp "$folder"/upscayl-bin resources/linux/bin/upscayl-bin
-		elif [[ "$platform" == "macos" ]]; then
-			cp "$folder"/upscayl-bin resources/mac/bin/upscayl-bin
-		elif [[ "$platform" == "windows" ]]; then
-			cp "$folder"/upscayl-bin.exe resources/win/bin/upscayl-bin.exe
-			cp "$folder"/vcomp140.dll resources/win/bin/vcomp140.dll
-			cp "$folder"/vcomp140d.dll resources/win/bin/vcomp140d.dll
-		fi
-	fi
-done
+work_dir=$(mktemp -d)
+trap 'rm -rf "$work_dir"' EXIT
 
-echo "All files moved to their respective folders successfully."
+archive="$work_dir/upscayl-macos.zip"
+curl --fail --location --output "$archive" "$download_url"
+unzip -q "$archive" -d "$work_dir/extracted"
 
-# Step 5: Clean up extracted_files folder and downloaded ZIP files
-rm -rf extracted_files
-rm -f *.zip
+binary=$(find "$work_dir/extracted" -type f -name upscayl-bin -print -quit)
+if [[ -z "$binary" ]]; then
+  echo "The macOS archive did not contain upscayl-bin." >&2
+  exit 1
+fi
 
-echo "Script executed successfully."
+install -m 755 "$binary" resources/mac/bin/upscayl-bin
+echo "Updated resources/mac/bin/upscayl-bin"

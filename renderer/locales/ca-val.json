@@ -37,8 +37,7 @@
     },
     "GPU_ID_INPUT": {
       "TITLE": "ID de GPU",
-      "DESCRIPTION": "Llegiu la documentació d'Upscayl per a més informació.",
-      "ADDITIONAL_DESCRIPTION": "Habiliteu el mode de rendiment en Windows per a obtindre millors resultats."
+      "DESCRIPTION": "Llegiu la documentació d'Upscayl per a més informació."
     },
     "IMAGE_FORMAT": {
       "TITLE": "GUARDAR IMATGE COM",

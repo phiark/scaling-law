@@ -213,9 +213,7 @@ const Sidebar = ({
           <ChevronLeftIcon />
         </button>
 
-        {window.electron.platform === "mac" && (
-          <div className="mac-titlebar pt-8"></div>
-        )}
+        <div className="mac-titlebar pt-8"></div>
 
         <Header version={version} />
 

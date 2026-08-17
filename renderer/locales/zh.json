@@ -35,8 +35,7 @@
     },
     "GPU_ID_INPUT": {
       "TITLE": "GPU ID",
-      "DESCRIPTION": "请阅读 Upscayl 文档 Wiki 来了解更多信息。",
-      "ADDITIONAL_DESCRIPTION": "在 Windows 上启用性能模式以获得更好的效果。"
+      "DESCRIPTION": "请阅读 Upscayl 文档 Wiki 来了解更多信息。"
     },
     "IMAGE_FORMAT": {
       "TITLE": "保存图像为",
@@ -277,7 +276,7 @@
       "TITLE": "元数据警告",
       "DESCRIPTION": "在某些系统上，JPG 以外的格式可能无法显示元数据。如有需要，请使用专门的工具查看元数据。"
     }
-  },    
+  },
   "UPSCAYL_CLOUD": {
     "COMING_SOON": "即将推出！",
     "CATCHY_PHRASE_1": "该与错误、硬件问题、质量妥协和漫长的等待告别喽！",
