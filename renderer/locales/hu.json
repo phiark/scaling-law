@@ -35,8 +35,7 @@
     },
     "GPU_ID_INPUT": {
       "TITLE": "GPU AZONOSÍTÓ",
-      "DESCRIPTION": "További információkért olvasd el az Upscayl dokumentációját.",
-      "ADDITIONAL_DESCRIPTION": "A jobb eredmények érdekében engedélyezd a teljesítmény módot a Windows-on."
+      "DESCRIPTION": "További információkért olvasd el az Upscayl dokumentációját."
     },
     "IMAGE_FORMAT": {
       "TITLE": "KÉP MENTÉSE MINT",

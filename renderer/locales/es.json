@@ -35,8 +35,7 @@
     },
     "GPU_ID_INPUT": {
       "TITLE": "ID de GPU",
-      "DESCRIPTION": "Por favor, lee la documentación de Upscayl para más información.",
-      "ADDITIONAL_DESCRIPTION": "Habilita el modo de rendimiento en Windows para obtener mejores resultados."
+      "DESCRIPTION": "Por favor, lee la documentación de Upscayl para más información."
     },
     "IMAGE_FORMAT": {
       "TITLE": "GUARDAR IMAGEN COMO",

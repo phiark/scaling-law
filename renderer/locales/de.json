@@ -35,8 +35,7 @@
     },
     "GPU_ID_INPUT": {
       "TITLE": "GPU-ID",
-      "DESCRIPTION": "Bitte lies die Upscayl-Dokumentation. Darin findest du weitere Informationen.",
-      "ADDITIONAL_DESCRIPTION": "Aktiviere den Leistungsmodus unter Windows. So erhältst du bessere Ergebnisse."
+      "DESCRIPTION": "Bitte lies die Upscayl-Dokumentation. Darin findest du weitere Informationen."
     },
     "IMAGE_FORMAT": {
       "TITLE": "BILD SPEICHERN ALS",
@@ -277,7 +276,7 @@
       "TITLE": "Metadaten-Warnung",
       "DESCRIPTION": "Auf einigen Systemen sind die Metadaten in anderen Formaten als JPG möglicherweise nicht sichtbar. Verwende gegebenenfalls spezielle Tools zum Anzeigen der Metadaten."
     }
-  },  
+  },
   "UPSCAYL_CLOUD": {
     "COMING_SOON": "Kommt bald!",
     "CATCHY_PHRASE_1": "Keine Fehler mehr, Hardwareprobleme, Qualitätseinbußen oder lange Ladezeiten!",

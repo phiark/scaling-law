@@ -35,8 +35,7 @@
     },
     "GPU_ID_INPUT": {
       "TITLE": "ID GPU",
-      "DESCRIPTION": "Silakan baca Dokumentasi Upscayl untuk informasi lebih lanjut.",
-      "ADDITIONAL_DESCRIPTION": "Aktifkan mode kinerja tinggi di Windows untuk hasil yang lebih baik."
+      "DESCRIPTION": "Silakan baca Dokumentasi Upscayl untuk informasi lebih lanjut."
     },
     "IMAGE_FORMAT": {
       "TITLE": "SIMPAN GAMBAR SEBAGAI",

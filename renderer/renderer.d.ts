@@ -5,7 +5,7 @@ export interface IElectronAPI {
   off: (command, func?) => IpcRenderer;
   send: <T>(command, func?: T) => IpcRenderer;
   invoke: (command, func?) => any;
-  platform: "mac" | "win" | "linux";
+  platform: "mac";
   getSystemInfo: () => Promise<{
     platform: string | undefined;
     release: string;
