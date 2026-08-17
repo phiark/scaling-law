@@ -14,12 +14,11 @@ import {
 import { useToast } from "@/components/ui/use-toast";
 import { sanitizePath } from "@common/sanitize-path";
 import getDirectoryFromPath from "@common/get-directory-from-path";
-import { FEATURE_FLAGS } from "@common/feature-flags";
 import { ImageFormat, VALID_IMAGE_FORMATS } from "@/lib/valid-formats";
 import ProgressBar from "./progress-bar";
 import InstructionsCard from "./instructions-card";
 import MoreOptionsDrawer from "./more-options-drawer";
-import useUpscaylVersion from "../hooks/use-upscayl-version";
+import useAppVersion from "../hooks/use-app-version";
 import MacTitlebarDragRegion from "./mac-titlebar-drag-region";
 import LensViewer from "./lens-view";
 import ImageViewer from "./image-viewer";
@@ -29,18 +28,17 @@ import SliderView from "./slider-view";
 type MainContentProps = {
   imagePath: string;
   resetImagePaths: () => void;
-  upscaledBatchFolderPath: string;
+  enhancedBatchFolderPath: string;
   setImagePath: React.Dispatch<React.SetStateAction<string>>;
   validateImagePath: (path: string) => void;
   selectFolderHandler: () => void;
   selectImageHandler: () => void;
-  upscaledImagePath: string;
+  enhancedImagePath: string;
   batchFolderPath: string;
-  doubleUpscaylCounter: number;
   setDimensions: React.Dispatch<
     React.SetStateAction<{
-      width: number;
-      height: number;
+      width: number | null;
+      height: number | null;
     }>
   >;
 };
@@ -48,20 +46,19 @@ type MainContentProps = {
 const MainContent = ({
   imagePath,
   resetImagePaths,
-  upscaledBatchFolderPath,
+  enhancedBatchFolderPath,
   setImagePath,
   validateImagePath,
   selectFolderHandler,
   selectImageHandler,
-  upscaledImagePath,
+  enhancedImagePath,
   batchFolderPath,
-  doubleUpscaylCounter,
   setDimensions,
 }: MainContentProps) => {
   const t = useTranslation();
   const logit = useLogger();
   const { toast } = useToast();
-  const version = useUpscaylVersion();
+  const version = useAppVersion();
 
   const [outputPath, setOutputPath] = useAtom(savedOutputPathAtom);
   const progress = useAtomValue(progressAtom);
@@ -72,25 +69,25 @@ const MainContent = ({
   const rememberOutputFolder = useAtomValue(rememberOutputFolderAtom);
   const [zoomAmount, setZoomAmount] = useState("100");
 
-  const sanitizedUpscaledImagePath = useMemo(
-    () => sanitizePath(upscaledImagePath),
-    [upscaledImagePath],
+  const sanitizedEnhancedImagePath = useMemo(
+    () => sanitizePath(enhancedImagePath),
+    [enhancedImagePath],
   );
 
   const showInformationCard = useMemo(() => {
     if (!batchMode) {
-      return imagePath.length === 0 && upscaledImagePath.length === 0;
+      return imagePath.length === 0 && enhancedImagePath.length === 0;
     } else {
       return (
-        batchFolderPath.length === 0 && upscaledBatchFolderPath.length === 0
+        batchFolderPath.length === 0 && enhancedBatchFolderPath.length === 0
       );
     }
   }, [
     batchMode,
     imagePath,
-    upscaledImagePath,
+    enhancedImagePath,
     batchFolderPath,
-    upscaledBatchFolderPath,
+    enhancedBatchFolderPath,
   ]);
 
   // DRAG AND DROP HANDLERS
@@ -108,11 +105,10 @@ const MainContent = ({
   };
 
   const openFolderHandler = (e) => {
-    const logit = useLogger();
-    logit("📂 OPEN_FOLDER: ", upscaledBatchFolderPath);
+    logit("Opening output folder:", enhancedBatchFolderPath);
     window.electron.send(
       ELECTRON_COMMANDS.OPEN_FOLDER,
-      upscaledBatchFolderPath,
+      enhancedBatchFolderPath,
     );
   };
 
@@ -153,10 +149,8 @@ const MainContent = ({
       setImagePath(filePath);
       const dirname = getDirectoryFromPath(filePath);
       logit("🗂 Setting output path: ", dirname);
-      if (!FEATURE_FLAGS.APP_STORE_BUILD) {
-        if (!rememberOutputFolder) {
-          setOutputPath(dirname);
-        }
+      if (!rememberOutputFolder) {
+        setOutputPath(dirname);
       }
       validateImagePath(filePath);
     }
@@ -252,16 +246,18 @@ const MainContent = ({
       });
     };
     window.addEventListener("paste", handlePasteEvent);
-    window.electron.on(
+    const unsubscribeSuccess = window.electron.on(
       ELECTRON_COMMANDS.PASTE_IMAGE_SAVE_SUCCESS,
       handlePasteImageSaveSuccess,
     );
-    window.electron.on(
+    const unsubscribeError = window.electron.on(
       ELECTRON_COMMANDS.PASTE_IMAGE_SAVE_ERROR,
       handlePasteImageSaveError,
     );
     return () => {
       window.removeEventListener("paste", handlePasteEvent);
+      unsubscribeSuccess?.();
+      unsubscribeError?.();
     };
   }, [t, outputPath]);
 
@@ -277,12 +273,11 @@ const MainContent = ({
       <MacTitlebarDragRegion />
 
       {progress.length > 0 &&
-        upscaledImagePath.length === 0 &&
-        upscaledBatchFolderPath.length === 0 && (
+        enhancedImagePath.length === 0 &&
+        enhancedBatchFolderPath.length === 0 && (
           <ProgressBar
             batchMode={batchMode}
             progress={progress}
-            doubleUpscaylCounter={doubleUpscaylCounter}
             resetImagePaths={resetImagePaths}
           />
         )}
@@ -299,13 +294,13 @@ const MainContent = ({
       />
 
       {/* SHOW SELECTED IMAGE */}
-      {!batchMode && upscaledImagePath.length === 0 && imagePath.length > 0 && (
+      {!batchMode && enhancedImagePath.length === 0 && imagePath.length > 0 && (
         <ImageViewer imagePath={imagePath} setDimensions={setDimensions} />
       )}
 
       {/* BATCH UPSCALE SHOW SELECTED FOLDER */}
       {batchMode &&
-        upscaledBatchFolderPath.length === 0 &&
+        enhancedBatchFolderPath.length === 0 &&
         batchFolderPath.length > 0 && (
           <p className="select-none text-base-content">
             <span className="font-bold">
@@ -316,7 +311,7 @@ const MainContent = ({
         )}
       {/* BATCH UPSCALE DONE INFO */}
 
-      {batchMode && upscaledBatchFolderPath.length > 0 && (
+      {batchMode && enhancedBatchFolderPath.length > 0 && (
         <div className="z-50 flex flex-col items-center">
           <p className="select-none py-4 font-bold text-base-content">
             {t("APP.PROGRESS.BATCH.DONE_TITLE")}
@@ -325,15 +320,15 @@ const MainContent = ({
             className="bg-gradient-blue btn btn-primary rounded-btn p-3 font-medium text-white/90 transition-colors"
             onClick={openFolderHandler}
           >
-            {t("APP.PROGRESS.BATCH.OPEN_UPSCAYLED_FOLDER_TITLE")}
+            {t("APP.PROGRESS.BATCH.OPEN_OUTPUT_FOLDER_TITLE")}
           </button>
         </div>
       )}
 
-      {!batchMode && viewType === "lens" && upscaledImagePath && imagePath && (
+      {!batchMode && viewType === "lens" && enhancedImagePath && imagePath && (
         <LensViewer
           sanitizedImagePath={sanitizedImagePath}
-          sanitizedUpscaledImagePath={sanitizedUpscaledImagePath}
+          sanitizedUpscaledImagePath={sanitizedEnhancedImagePath}
         />
       )}
 
@@ -341,10 +336,10 @@ const MainContent = ({
       {!batchMode &&
         viewType === "slider" &&
         imagePath.length > 0 &&
-        upscaledImagePath.length > 0 && (
+        enhancedImagePath.length > 0 && (
           <SliderView
             sanitizedImagePath={sanitizedImagePath}
-            sanitizedUpscaledImagePath={sanitizedUpscaledImagePath}
+            sanitizedUpscaledImagePath={sanitizedEnhancedImagePath}
             zoomAmount={zoomAmount}
           />
         )}

@@ -1,12 +1,19 @@
-# Documentation
+# Scaling Law documentation
 
-This directory is the canonical documentation for the `phiark/scaling-law` macOS fork. It replaces the upstream website, API-reference, and cross-platform documentation previously copied into the repository.
+This directory is the canonical documentation for `phiark/scaling-law`.
 
-## Guides
+## Users
 
 - [Installation](INSTALLATION.md)
 - [User guide](USER-GUIDE.md)
+- [Privacy and network boundary](PRIVACY.md)
 - [Troubleshooting](TROUBLESHOOTING.md)
-- [Development and release](DEVELOPMENT.md)
 
-Documentation changes are reviewed and versioned with the code. Please report gaps through [GitHub Issues](https://github.com/phiark/scaling-law/issues).
+## Contributors
+
+- [Architecture](ARCHITECTURE.md)
+- [Pipeline integration](PIPELINES.md)
+- [Development and release](DEVELOPMENT.md)
+- [Third-party notices](../THIRD_PARTY_NOTICES.md)
+
+Documentation changes are versioned with the code. Report gaps through [GitHub Issues](https://github.com/phiark/scaling-law/issues).

@@ -4,19 +4,24 @@
 
 - macOS 12 Monterey or newer
 - Apple silicon or a 64-bit Intel Mac
-- Enough free disk space for the app, bundled models, and generated images
+- Free disk space for the app, runtimes, models, and generated images
 
-Upscayl uses the bundled NCNN/Vulkan backend. GPU compatibility can vary by Mac model and macOS release.
+The bundled NCNN runtime uses Vulkan through the macOS graphics compatibility layer. GPU compatibility can vary by Mac and macOS release.
 
 ## Install a release
 
-1. Download the newest `.dmg` from [Releases](https://github.com/phiark/scaling-law/releases).
-2. Open the DMG.
-3. Drag Upscayl into the Applications folder.
-4. Open Applications and launch Upscayl.
+1. Download a `.dmg`, `.zip`, or `.pkg` from [Scaling Law Releases](https://github.com/phiark/scaling-law/releases).
+2. For a DMG, drag **Scaling Law** into Applications. For a ZIP, move the extracted app to Applications. For a PKG, follow the installer.
+3. Launch Scaling Law from Applications.
 
-If macOS blocks an unsigned development build, right-click Upscayl, select **Open**, and confirm. Do not bypass Gatekeeper for files downloaded from an untrusted source.
+Only install artifacts published by `phiark/scaling-law`. If macOS blocks an unsigned development build, right-click it, choose **Open**, and confirm. Do not bypass Gatekeeper for an untrusted file.
 
-## Remove the app
+Mac App Store distribution is intentionally suspended; no upstream identifiers, provisioning profiles, or MAS entitlements are used.
 
-Move Upscayl from Applications to the Trash. Settings and logs can remain under `~/Library/Application Support/Upscayl`. Remove that directory only if you also want to reset local application data.
+## Local data
+
+Scaling Law uses `~/Library/Application Support/Scaling Law`. It does not read or migrate the official Upscayl data directory.
+
+## Remove
+
+Move Scaling Law from Applications to the Trash. Its settings remain in the independent Application Support directory above. Remove that directory only when you also want to erase Scaling Law preferences and logs; source and output images elsewhere are unaffected.

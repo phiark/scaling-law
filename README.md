@@ -1,29 +1,54 @@
-# Upscayl for macOS
+# Scaling Law
 
-A focused, macOS-only distribution of [Upscayl](https://github.com/upscayl/upscayl), maintained in the `phiark/scaling-law` repository.
+[![Based on Upscayl](https://img.shields.io/badge/based%20on-Upscayl-6d28d9)](https://github.com/upscayl/upscayl)
+[![macOS only](https://img.shields.io/badge/platform-macOS-111827)](docs/INSTALLATION.md)
+[![AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-334155)](LICENSE)
 
-This fork intentionally supports only macOS 12 or newer. Linux and Windows binaries, packaging targets, documentation, and release jobs have been removed so the project can concentrate on a reliable native Mac experience.
+Scaling Law is a local-first, extensible AI image-enhancement frontend for macOS. Its purpose is to connect current and future open-source enhancement pipelines to one consistent desktop workflow without sending images to a cloud service.
 
-## Supported Macs
+This repository is an independent fork of [Upscayl](https://github.com/upscayl/upscayl). The original developers and contributors remain permanently credited in the app, Git history, package metadata, and [third-party notices](THIRD_PARTY_NOTICES.md).
 
-- macOS 12 Monterey or newer
-- Apple silicon and Intel Macs through a universal application build
-- A GPU supported by the bundled NCNN/Vulkan backend
+## Foundation status
 
-Other operating systems are not supported by this repository. Use the [upstream project](https://github.com/upscayl/upscayl) if you need Linux or Windows builds.
+The pre-rebrand foundation is implemented:
+
+- Product identity: `Scaling Law`
+- Bundle ID: `io.github.phiark.scalinglaw`
+- Independent data directory: `~/Library/Application Support/Scaling Law`
+- macOS 12+ only; universal Apple silicon and Intel builds
+- DMG, ZIP, and PKG distribution; Mac App Store packaging is suspended
+- No accounts, telemetry, Firebase, cloud processing, remote news, or startup network requests
+- One adapter contract for manifests, model discovery, validation, execution, progress, cancellation, and errors
+- The inherited NCNN/Real-ESRGAN pipeline is the only registered adapter in this phase
+
+This phase does **not** claim to add new model families yet. It creates the stable adapter and runtime boundary needed to integrate them next.
+
+## Current workflow
+
+Scaling Law currently supports single-image, two-pass, and batch enhancement with the bundled NCNN pipeline. Custom NCNN models are discovered only when matching `.param` and `.bin` files share the same base name.
+
+The pipeline schema already reserves the capabilities `upscale`, `restore`, `denoise`, `deblur`, and `colorize`. A pipeline may use:
+
+- a bundled CLI;
+- an explicitly selected external CLI; or
+- an HTTP(S) service bound to loopback only.
+
+Managed runtime packages must come from `phiark/scaling-law` Releases and pass SHA-256 and macOS code-signature verification. Downloads never run implicitly.
+
+See [Architecture](docs/ARCHITECTURE.md) and [Pipeline integration](docs/PIPELINES.md).
 
 ## Install
 
-Download the latest DMG from this repository's [Releases](https://github.com/phiark/scaling-law/releases), open it, and drag Upscayl to Applications.
+Download a macOS artifact from [Releases](https://github.com/phiark/scaling-law/releases). Open the DMG and drag **Scaling Law** to Applications, or use the ZIP/PKG artifact appropriate for your environment.
 
-Until signed and notarized artifacts are published, local builds may require you to right-click the app and choose **Open** the first time. See [Installation](docs/INSTALLATION.md) for details.
+Until signed and notarized artifacts are published, a local development build may require right-clicking the app and choosing **Open** once. See [Installation](docs/INSTALLATION.md).
 
 ## Develop
 
 Requirements:
 
-- macOS 12+
-- Node.js 18.20.5 (the version declared in `package.json`)
+- macOS 12 or newer
+- Node.js 18.20.5
 - npm
 - Xcode Command Line Tools
 
@@ -34,39 +59,29 @@ npm ci
 npm run start
 ```
 
-Useful commands:
+Validation and packaging:
 
 ```sh
-npm run build          # TypeScript, schema validation, and renderer build
-npm run dist           # Universal macOS DMG and ZIP
-npm run dist:mac-arm64 # Apple-silicon-only build
-npm run dist:mac-dev   # Unsigned Apple-silicon development package
+npm run check          # tests, production build, offline and branding checks
+npm run dist           # universal DMG and ZIP
+npm run dist:mac-unsigned # unsigned universal packaging validation
+npm run dist:pkg       # PKG
+npm run dist:mac-dev   # unsigned arm64 development app
 ```
-
-The complete contributor workflow is in [Development](docs/DEVELOPMENT.md).
 
 ## Documentation
 
-The documentation for this fork lives in the repository:
-
+- [Documentation index](docs/README.md)
 - [Installation](docs/INSTALLATION.md)
 - [User guide](docs/USER-GUIDE.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Pipeline integration](docs/PIPELINES.md)
+- [Privacy and network boundary](docs/PRIVACY.md)
+- [Development and release](docs/DEVELOPMENT.md)
 - [Troubleshooting](docs/TROUBLESHOOTING.md)
-- [Development](docs/DEVELOPMENT.md)
-
-Issues and documentation corrections belong in this repository's [issue tracker](https://github.com/phiark/scaling-law/issues).
-
-## Project policy
-
-- macOS is the only supported desktop platform.
-- Release artifacts are DMG, ZIP, PKG, or Mac App Store packages.
-- Platform-specific changes must preserve both Apple silicon and Intel support unless a change explicitly targets one architecture.
-- Linux and Windows support should be contributed upstream, not reintroduced here.
 
 ## License and attribution
 
-This fork remains licensed under [AGPL-3.0](LICENSE).
+Scaling Law remains licensed under [AGPL-3.0](LICENSE). It is a modified, independently maintained work based on Upscayl and is not an official Upscayl distribution.
 
-Upscayl was created by Nayam Amarshe, TGS963, and its contributors. The image-processing backend and bundled models retain their respective upstream licenses and notices, including [Real-ESRGAN_LICENSE.txt](Real-ESRGAN_LICENSE.txt).
-
-This repository is an independent macOS-focused fork and is not the official upstream distribution.
+Upscayl was created by Nayam Amarshe, TGS963, and its contributors. The NCNN backend, Real-ESRGAN code, and bundled model files retain their upstream names and notices. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [Real-ESRGAN_LICENSE.txt](Real-ESRGAN_LICENSE.txt).

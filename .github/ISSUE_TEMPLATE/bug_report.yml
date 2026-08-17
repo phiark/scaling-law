@@ -26,8 +26,8 @@ body:
 
   - type: input
     attributes:
-      label: Upscayl Version (or commit hash)
-      description: ✍️ What version of Upscayl did you use?
+      label: Scaling Law version (or commit hash)
+      description: ✍️ What version of Scaling Law did you use?
     validations:
       required: true
 

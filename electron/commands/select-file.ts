@@ -1,19 +1,16 @@
-import { MessageBoxOptions, app, dialog } from "electron";
+import { MessageBoxOptions, dialog } from "electron";
 import { getMainWindow } from "../main-window";
 import { savedImagePath, setSavedImagePath } from "../utils/config-variables";
 import logit from "../utils/logit";
-import settings from "electron-settings";
-import { FEATURE_FLAGS } from "../../common/feature-flags";
 
 const selectFile = async () => {
   const mainWindow = getMainWindow();
 
-  const { canceled, filePaths, bookmarks } = await dialog.showOpenDialog({
+  const { canceled, filePaths } = await dialog.showOpenDialog({
     properties: ["openFile"],
     title: "Select Image",
     defaultPath: savedImagePath,
-    securityScopedBookmarks: true,
-    message: "Select Image to Upscale",
+    message: "Select an image to enhance",
     filters: [
       {
         name: "Images",
@@ -32,11 +29,6 @@ const selectFile = async () => {
       },
     ],
   });
-
-  if (FEATURE_FLAGS.APP_STORE_BUILD && bookmarks && bookmarks.length > 0) {
-    console.log("🚨 Setting Bookmark: ", bookmarks);
-    settings.set("file-bookmarks", bookmarks[0]);
-  }
 
   if (canceled) {
     logit("🚫 File Operation Cancelled");
@@ -78,7 +70,6 @@ const selectFile = async () => {
     }
 
     logit("📄 Selected File Path: ", filePaths[0]);
-    // CREATE input AND upscaled FOLDER
     return filePaths[0];
   }
 };

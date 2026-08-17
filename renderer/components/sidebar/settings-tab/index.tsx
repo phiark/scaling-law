@@ -7,12 +7,15 @@ import { SelectImageScale } from "./select-image-scale";
 import { SelectImageFormat } from "./select-image-format";
 import React, { useState } from "react";
 import { useAtom, useAtomValue } from "jotai";
-import { customModelsPathAtom, scaleAtom } from "@/atoms/user-settings-atom";
+import {
+  customModelsPathAtom,
+  scaleAtom,
+  selectedPipelineIdAtom,
+} from "@/atoms/user-settings-atom";
+import { pipelineManifestsAtom } from "@/atoms/models-list-atom";
 import { InputCompression } from "./input-compression";
 import OverwriteToggle from "./overwrite-toggle";
-import { UpscaylCloudModal } from "@/components/upscayl-cloud-modal";
 import { ResetSettingsButton } from "./reset-settings-button";
-import { FEATURE_FLAGS } from "@common/feature-flags";
 import TurnOffNotificationsToggle from "./turn-off-notifications-toggle";
 import { cn } from "@/lib/utils";
 import { InputCustomResolution } from "./input-custom-resolution";
@@ -20,13 +23,13 @@ import { InputTileSize } from "./input-tile-size";
 import LanguageSwitcher from "./language-switcher";
 import { translationAtom } from "@/atoms/translations-atom";
 import { ImageFormat } from "@/lib/valid-formats";
-import EnableContributionToggle from "./enable-contributions-toggle";
-import AutoUpdateToggle from "./auto-update-toggle";
+import UpdateCheck from "./update-check";
 import TTAModeToggle from "./tta-mode-toggle";
 import SystemInfo from "./system-info";
 import CopyMetadataToggle from "./copy-metadata-toggle";
+import CreditsDialog from "./credits-dialog";
 
-interface IProps {
+interface SettingsTabProps {
   batchMode: boolean;
   saveImageAs: ImageFormat;
   setSaveImageAs: React.Dispatch<React.SetStateAction<ImageFormat>>;
@@ -35,9 +38,6 @@ interface IProps {
   gpuId: string;
   setGpuId: React.Dispatch<React.SetStateAction<string>>;
   logData: string[];
-  show: boolean;
-  setShow: React.Dispatch<React.SetStateAction<boolean>>;
-  setDontShowCloudModal: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
 function SettingsTab({
@@ -49,59 +49,34 @@ function SettingsTab({
   saveImageAs,
   setSaveImageAs,
   logData,
-  show,
-  setShow,
-  setDontShowCloudModal,
-}: IProps) {
+}: SettingsTabProps) {
   const [isCopied, setIsCopied] = useState(false);
-
   const [customModelsPath, setCustomModelsPath] = useAtom(customModelsPathAtom);
   const [scale, setScale] = useAtom(scaleAtom);
   const [enableScrollbar, setEnableScrollbar] = useState(true);
-  const [timeoutId, setTimeoutId] = useState(null);
+  const [timeoutId, setTimeoutId] = useState<ReturnType<
+    typeof setTimeout
+  > | null>(null);
   const t = useAtomValue(translationAtom);
+  const selectedPipelineId = useAtomValue(selectedPipelineIdAtom);
+  const manifests = useAtomValue(pipelineManifestsAtom);
+  const manifest = manifests.find(({ id }) => id === selectedPipelineId);
+  const supportsParameter = (id: string) =>
+    manifest?.parameters.some((parameter) => parameter.id === id) ?? false;
 
-  // HANDLERS
-  const setExportType = (format: ImageFormat) => {
-    setSaveImageAs(format);
-  };
-
-  const handleCompressionChange = (e) => {
-    setCompression(e.target.value);
-  };
-
-  const handleGpuIdChange = (e) => {
-    setGpuId(e.target.value);
-    localStorage.setItem("gpuId", e.target.value);
-  };
-
-  const copyOnClickHandler = () => {
-    navigator.clipboard.writeText(logData.join("\n"));
+  const copyLogs = () => {
+    void navigator.clipboard.writeText(logData.join("\n"));
     setIsCopied(true);
-    setTimeout(() => {
-      setIsCopied(false);
-    }, 2000);
+    setTimeout(() => setIsCopied(false), 2000);
   };
-
-  function disableScrolling() {
-    if (timeoutId !== null) {
-      clearTimeout(timeoutId);
-    }
-
-    setTimeoutId(
-      setTimeout(function () {
-        setEnableScrollbar(false);
-      }, 1000),
-    );
-  }
-
-  function enableScrolling() {
-    if (timeoutId !== null) {
-      clearTimeout(timeoutId);
-    }
-
+  const pauseScrolling = () => {
+    if (timeoutId !== null) clearTimeout(timeoutId);
+    setTimeoutId(setTimeout(() => setEnableScrollbar(false), 1000));
+  };
+  const resumeScrolling = () => {
+    if (timeoutId !== null) clearTimeout(timeoutId);
     setEnableScrollbar(true);
-  }
+  };
 
   return (
     <div
@@ -109,12 +84,8 @@ function SettingsTab({
         "animate-step-in animate z-50 flex h-screen flex-col gap-7 overflow-y-auto overflow-x-hidden p-5",
         enableScrollbar ? "" : "hide-scrollbar",
       )}
-      onScroll={() => {
-        if (enableScrollbar) disableScrolling();
-      }}
-      onWheel={() => {
-        enableScrolling();
-      }}
+      onScroll={() => enableScrollbar && pauseScrolling()}
+      onWheel={resumeScrolling}
     >
       <div className="flex flex-col gap-2 text-sm font-medium uppercase">
         <p>{t("SETTINGS.SUPPORT.TITLE")}</p>
@@ -132,84 +103,62 @@ function SettingsTab({
         >
           Report an issue
         </a>
+        <CreditsDialog />
       </div>
 
+      {manifest && (
+        <div className="rounded-btn border border-base-content/10 p-3 text-sm">
+          <p className="font-semibold">
+            Active pipeline: {manifest.displayName}
+          </p>
+          <p className="text-xs text-base-content/70">
+            Settings below are generated from manifest schema v
+            {manifest.schemaVersion}.
+          </p>
+        </div>
+      )}
+
       <LogArea
-        copyOnClickHandler={copyOnClickHandler}
+        copyOnClickHandler={copyLogs}
         isCopied={isCopied}
         logData={logData}
       />
-
-      {/* THEME SELECTOR */}
       <SelectTheme />
-
       <LanguageSwitcher />
-
-      {/* IMAGE FORMAT BUTTONS */}
       <SelectImageFormat
         batchMode={batchMode}
         saveImageAs={saveImageAs}
-        setExportType={setExportType}
+        setExportType={setSaveImageAs}
       />
-
-      {/* COPY METADATA TOGGLE */}
       <CopyMetadataToggle
         saveImageAs={saveImageAs}
-        setExportType={setExportType}
+        setExportType={setSaveImageAs}
       />
-
-      {/* IMAGE SCALE */}
-      <SelectImageScale scale={scale} setScale={setScale} />
-
-      <InputCustomResolution />
-
+      {supportsParameter("scale") && (
+        <SelectImageScale scale={scale} setScale={setScale} />
+      )}
+      {supportsParameter("customWidth") && <InputCustomResolution />}
       <InputCompression
         compression={compression}
-        handleCompressionChange={handleCompressionChange}
+        handleCompressionChange={(event) =>
+          setCompression(Number(event.target.value))
+        }
       />
-
       <SaveOutputFolderToggle />
-
       <OverwriteToggle />
       <TurnOffNotificationsToggle />
-      <AutoUpdateToggle />
-      <EnableContributionToggle />
-
-      {/* GPU ID INPUT */}
-      <InputGpuId gpuId={gpuId} handleGpuIdChange={handleGpuIdChange} />
-
-      <InputTileSize />
-
-      {/* CUSTOM MODEL */}
+      <InputGpuId
+        gpuId={gpuId}
+        handleGpuIdChange={(event) => setGpuId(event.target.value)}
+      />
+      {supportsParameter("tileSize") && <InputTileSize />}
       <CustomModelsFolderSelect
         customModelsPath={customModelsPath}
         setCustomModelsPath={setCustomModelsPath}
       />
-
-      <TTAModeToggle />
-
-      {/* RESET SETTINGS */}
+      {supportsParameter("tta") && <TTAModeToggle />}
+      <UpdateCheck />
       <ResetSettingsButton />
-
-      {FEATURE_FLAGS.SHOW_UPSCAYL_CLOUD_INFO && (
-        <>
-          <button
-            className="mx-5 mb-5 animate-pulse rounded-btn bg-success p-1 text-sm text-slate-50 shadow-lg shadow-success/40"
-            onClick={() => {
-              setShow(true);
-            }}
-          >
-            {t("INTRO")}
-          </button>
-
-          <UpscaylCloudModal
-            show={show}
-            setShow={setShow}
-            setDontShowCloudModal={setDontShowCloudModal}
-          />
-        </>
-      )}
-
       <SystemInfo />
     </div>
   );

@@ -1,7 +1,8 @@
 {
-  "productName": "Upscayl",
-  "appId": "org.upscayl.Upscayl",
-  "buildVersion": "25.06.01",
+  "productName": "Scaling Law",
+  "appId": "io.github.phiark.scalinglaw",
+  "artifactName": "scaling-law-${version}-mac.${ext}",
+  "buildVersion": "1",
   "asar": true,
   "asarUnpack": ["**/node_modules/sharp/**/*", "**/node_modules/@img/**/*"],
   "extraFiles": [
@@ -24,7 +25,7 @@
     "electronLanguages": ["en"],
     "x64ArchFiles": "*",
     "type": "distribution",
-    "icon": "build/icon.icns",
+    "icon": "build/icon.png",
     "category": "public.app-category.photography",
     "identity": null,
     "target": ["dir"]

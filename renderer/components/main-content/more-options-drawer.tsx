@@ -1,7 +1,7 @@
 import { translationAtom } from "@/atoms/translations-atom";
 import {
   lensSizeAtom,
-  userStatsAtom,
+  enhancementStatsAtom,
   viewTypeAtom,
 } from "@/atoms/user-settings-atom";
 import { cn } from "@/lib/utils";
@@ -35,7 +35,7 @@ const MoreOptionsDrawer = ({
   const [viewType, setViewType] = useAtom(viewTypeAtom);
   const [lensSize, setLensSize] = useAtom(lensSizeAtom);
   const t = useAtomValue(translationAtom);
-  const userStats = useAtomValue(userStatsAtom);
+  const stats = useAtomValue(enhancementStatsAtom);
 
   const { systemInfo } = useSystemInfo();
   console.log("🚀 => systemInfo:", systemInfo);
@@ -126,55 +126,55 @@ const MoreOptionsDrawer = ({
           <div className="stats stats-vertical overflow-y-auto">
             <div className="stat">
               <div className="stat-title">
-                {t("APP.MORE_OPTIONS_DRAWER.TOTAL_UPSCAYLS")}
+                {t("APP.MORE_OPTIONS_DRAWER.TOTAL_ENHANCEMENTS")}
               </div>
               <div className="stat-value text-2xl text-base-content">
-                {userStats.totalUpscayls}
+                {stats.totalEnhancements}
               </div>
             </div>
 
             <div className="stat">
               <div className="stat-title">
-                {t("APP.MORE_OPTIONS_DRAWER.TOTAL_BATCH_UPSCAYLS")}
+                {t("APP.MORE_OPTIONS_DRAWER.TOTAL_BATCH_ENHANCEMENTS")}
               </div>
               <div className="stat-value text-2xl text-base-content">
-                {userStats.batchUpscayls}
+                {stats.batchEnhancements}
               </div>
             </div>
 
             <div className="stat">
               <div className="stat-title">
-                {t("APP.MORE_OPTIONS_DRAWER.TOTAL_IMAGE_UPSCAYLS")}
+                {t("APP.MORE_OPTIONS_DRAWER.TOTAL_IMAGE_ENHANCEMENTS")}
               </div>
               <div className="stat-value text-2xl text-base-content">
-                {userStats.imageUpscayls}
+                {stats.imageEnhancements}
               </div>
             </div>
 
             <div className="stat">
               <div className="stat-title">
-                {t("APP.MORE_OPTIONS_DRAWER.TOTAL_DOUBLE_UPSCAYLS")}
+                {t("APP.MORE_OPTIONS_DRAWER.TOTAL_TWO_PASS_ENHANCEMENTS")}
               </div>
               <div className="stat-value text-2xl text-base-content">
-                {userStats.doubleUpscayls}
+                {stats.twoPassEnhancements}
               </div>
             </div>
 
             <div className="stat">
               <div className="stat-title">
-                {t("APP.MORE_OPTIONS_DRAWER.AVERAGE_UPSCAYL_TIME")}
+                {t("APP.MORE_OPTIONS_DRAWER.AVERAGE_ENHANCEMENT_TIME")}
               </div>
               <div className="stat-value text-2xl text-base-content">
-                {formatDuration(userStats.averageUpscaylTime / 1000)}
+                {formatDuration(stats.averageEnhancementTime / 1000)}
               </div>
             </div>
 
             <div className="stat">
               <div className="stat-title">
-                {t("APP.MORE_OPTIONS_DRAWER.LAST_UPSCAYL_DURATION")}
+                {t("APP.MORE_OPTIONS_DRAWER.LAST_ENHANCEMENT_DURATION")}
               </div>
               <div className="stat-value text-2xl text-base-content">
-                {formatDuration(userStats.lastUpscaylDuration / 1000)}
+                {formatDuration(stats.lastEnhancementDuration / 1000)}
               </div>
             </div>
 
@@ -183,7 +183,7 @@ const MoreOptionsDrawer = ({
                 {t("APP.MORE_OPTIONS_DRAWER.LAST_USED_AT")}
               </div>
               <div className="stat-value text-2xl text-base-content">
-                {new Date(userStats.lastUsedAt).toLocaleString()}
+                {new Date(stats.lastUsedAt).toLocaleString()}
               </div>
             </div>
           </div>

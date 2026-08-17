@@ -6,4 +6,4 @@ export const VALID_IMAGE_FORMATS = [
   "webp",
 ] as const;
 
-export type ImageFormat = (typeof VALID_IMAGE_FORMATS)[number];
+export type ImageFormat = "png" | "jpg" | "jpeg" | "webp";

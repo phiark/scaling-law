@@ -103,10 +103,10 @@ module.exports = {
     require("@tailwindcss/typography"),
   ],
   daisyui: {
-    darkTheme: "upscayl",
+    darkTheme: "scaling-law",
     themes: [
       {
-        upscayl: {
+        "scaling-law": {
           primary: "#334155",
           secondary: "#4f46e5",
           accent: "#6d28d9",

@@ -1,5 +1,5 @@
 import { ImageFormat } from "@/lib/valid-formats";
-import { ModelId } from "@common/models-list";
+import { EnhancementCapability } from "@common/pipelines/types";
 import { atom } from "jotai";
 import { atomWithStorage } from "jotai/utils";
 
@@ -8,11 +8,21 @@ export const customModelsPathAtom = atomWithStorage<string | null>(
   null,
 );
 
-export const selectedModelIdAtom = atomWithStorage<ModelId | string>(
+export const selectedPipelineIdAtom = atomWithStorage(
+  "selectedPipelineId",
+  "ncnn-realesrgan",
+);
+
+export const selectedCapabilityAtom = atomWithStorage<EnhancementCapability>(
+  "selectedCapability",
+  "upscale",
+);
+
+export const selectedModelIdAtom = atomWithStorage<string>(
   "selectedModelId",
   "upscayl-standard-4x",
 );
-export const doubleUpscaylAtom = atomWithStorage("doubleUpscayl", false);
+export const twoPassAtom = atomWithStorage("twoPass", false);
 export const gpuIdAtom = atomWithStorage("gpuId", "");
 export const saveImageAsAtom = atomWithStorage<ImageFormat>(
   "saveImageAs",
@@ -36,16 +46,6 @@ export const progressAtom = atom<string>("");
 
 export const rememberOutputFolderAtom = atomWithStorage<boolean>(
   "rememberOutputFolder",
-  false,
-);
-
-export const dontShowCloudModalAtom = atomWithStorage<boolean>(
-  "dontShowCloudModal",
-  false,
-);
-
-export const noImageProcessingAtom = atomWithStorage<boolean>(
-  "noImageProcessing",
   false,
 );
 
@@ -79,24 +79,14 @@ export const tileSizeAtom = atomWithStorage<number | null>("tileSize", null);
 // CLIENT SIDE ONLY
 export const showSidebarAtom = atomWithStorage("showSidebar", true);
 
-export const autoUpdateAtom = atomWithStorage("autoUpdate", true);
-
-export const enableContributionAtom = atomWithStorage(
-  "enableContribution",
-  true,
-);
-
-export const userStatsAtom = atomWithStorage("userStats", {
-  totalUpscayls: 0,
-  doubleUpscayls: 0,
-  batchUpscayls: 0,
-  imageUpscayls: 0,
-  averageUpscaylTime: 0,
-  lastUpscaylDuration: 0,
+export const enhancementStatsAtom = atomWithStorage("enhancementStats", {
+  totalEnhancements: 0,
+  twoPassEnhancements: 0,
+  batchEnhancements: 0,
+  imageEnhancements: 0,
+  averageEnhancementTime: 0,
+  lastEnhancementDuration: 0,
   lastUsedAt: 0,
 });
 
-export const copyMetadataAtom = atomWithStorage<boolean>(
-  "copyMetadata",
-  false,
-);
+export const copyMetadataAtom = atomWithStorage<boolean>("copyMetadata", false);

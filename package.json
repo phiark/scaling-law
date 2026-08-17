@@ -1,12 +1,11 @@
 {
-  "name": "upscayl",
+  "name": "scaling-law",
   "private": true,
-  "version": "2.15.0",
-  "productName": "Upscayl",
+  "version": "0.1.0",
+  "productName": "Scaling Law",
   "author": {
-    "name": "Nayam Amarshe",
-    "email": "nayam.emikx@aleeas.com",
-    "url": "https://github.com/NayamAmarshe"
+    "name": "phiark",
+    "url": "https://github.com/phiark"
   },
   "homepage": "https://github.com/phiark/scaling-law",
   "contributors": [
@@ -21,15 +20,14 @@
       "url": "https://github.com/TGS963"
     }
   ],
-  "email": "nayam.emikx@aleeas.com",
   "license": "AGPL-3.0",
-  "description": "A macOS-only distribution of the Upscayl AI image upscaler",
+  "description": "A local-first, extensible AI image enhancement frontend for macOS",
   "keywords": [
     "AI",
-    "Upscaler",
-    "Image Upscale",
-    "macOS image upscale",
-    "Topaz Gigapixel",
+    "Image enhancement",
+    "Local AI",
+    "Model frontend",
+    "NCNN",
     "macOS",
     "Apple Silicon"
   ],
@@ -39,30 +37,30 @@
     "start": "tsc && electron .",
     "dev": "tsc && electron .",
     "build": "tsc && npm run validate-schema && next build renderer",
+    "test": "vitest run",
+    "check:offline": "node scripts/check-offline-boundary.js",
+    "check:branding": "node scripts/check-branding.js",
+    "check": "npm run test && npm run build && npm run check:offline && npm run check:branding",
     "tsc": "tsc",
     "pack-app": "tsc && npm run build && electron-builder --mac --universal --dir",
     "dist": "npm run dist:mac",
-    "dist:mac-zip": "tsc && npm run build && electron-builder build -m --universal",
-    "dist:dmg": "tsc && npm run build && electron-builder build -m dmg",
-    "dist:pkg": "tsc && npm run build && electron-builder build -m pkg",
+    "dist:mac-zip": "tsc && npm run build && electron-builder --mac zip --universal",
+    "dist:dmg": "tsc && npm run build && electron-builder --mac dmg --universal",
+    "dist:pkg": "tsc && npm run build && electron-builder --mac pkg --universal",
     "dist:mac": "tsc && npm run build && electron-builder --mac --universal",
+    "dist:mac-unsigned": "tsc && npm run build && CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder --mac --universal",
     "dist:mac-dev": "tsc && npm run build && electron-builder --mac --arm64 -c mac-dev.json",
     "dist:mac-arm64": "tsc && npm run build && electron-builder --mac --arm64",
-    "dist:mas": "npm run enable-store && tsc && npm run build && electron-builder --mac mas --universal -c mas.json && npm run disable-store",
-    "dist:mas-dev": "npm run enable-store && tsc && npm run build && electron-builder --mac mas-dev --universal -c mas-dev.json && npm run disable-store",
     "publish-app": "npm run publish-mac-universal-app",
     "publish-mac-universal-app": "tsc && npm run build && electron-builder --mac --universal --publish always",
     "publish-mac-app": "tsc && npm run build && electron-builder --mac --x64 --publish always",
     "publish-mac-arm-app": "tsc && npm run build && electron-builder --mac --arm64 --publish always",
-    "dist:appstore": "CSC_KEY_PASSWORD=$PASSWORD CSC_LINK=$(openssl base64 -in $CERTIFICATE_PATH) npm run dist:mac-mas",
-    "enable-store": "sed -i '' -e 's/APP_STORE_BUILD: false,/APP_STORE_BUILD: true,/' common/feature-flags.ts",
-    "disable-store": "sed -i '' -e 's/APP_STORE_BUILD: true,/APP_STORE_BUILD: false,/' common/feature-flags.ts",
     "validate-schema": "node scripts/validate-schema.js"
   },
   "build": {
-    "productName": "Upscayl",
-    "appId": "org.upscayl.Upscayl",
-    "artifactName": "${name}-${version}-mac.${ext}",
+    "productName": "Scaling Law",
+    "appId": "io.github.phiark.scalinglaw",
+    "artifactName": "scaling-law-${version}-mac.${ext}",
     "afterSign": "./notarize.js",
     "asar": true,
     "asarUnpack": [
@@ -92,28 +90,6 @@
         "to": "resources/512x512.png"
       }
     ],
-    "mas": {
-      "hardenedRuntime": false,
-      "electronLanguages": [
-        "en"
-      ],
-      "category": "public.app-category.photography",
-      "entitlements": "resources/entitlements.mas.plist",
-      "entitlementsInherit": "resources/entitlements.mas.inherit.plist",
-      "provisioningProfile": "embedded.provisionprofile",
-      "mergeASARs": false,
-      "gatekeeperAssess": false,
-      "icon": "build/icon.icns",
-      "x64ArchFiles": "*",
-      "target": [
-        {
-          "target": "mas",
-          "arch": [
-            "universal"
-          ]
-        }
-      ]
-    },
     "mac": {
       "hardenedRuntime": true,
       "gatekeeperAssess": false,
@@ -121,9 +97,9 @@
       "x64ArchFiles": "*",
       "minimumSystemVersion": "12.0.0",
       "category": "public.app-category.photography",
+      "icon": "build/icon.png",
       "entitlements": "resources/entitlements.mac.plist",
       "entitlementsInherit": "resources/entitlements.mac.plist",
-      "provisioningProfile": "embedded.provisionprofile",
       "type": null,
       "target": [
         {
@@ -142,6 +118,7 @@
     },
     "dmg": {
       "sign": "false",
+      "background": "build/background.png",
       "contents": [
         {
           "x": 130,
@@ -183,7 +160,8 @@
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "tailwindcss": "^3.4.17",
-    "typescript": "^4.8.4"
+    "typescript": "^4.8.4",
+    "vitest": "^2.1.9"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.1.4",
@@ -198,21 +176,15 @@
     "electron-is-dev": "^2.0.0",
     "electron-log": "^5.2.4",
     "electron-next": "^3.1.5",
-    "electron-settings": "^4.0.4",
     "electron-updater": "^6.3.9",
     "eslint-config-next": "^14.2.7",
     "exiftool-vendored": "^29.3.0",
-    "firebase": "^11.1.0",
-    "gray-matter": "^4.0.3",
     "jotai": "^2.11.0",
     "lucide-react": "^0.469.0",
-    "posthog-js": "^1.203.2",
     "react-compare-slider": "^3.1.0",
-    "react-markdown": "^9.0.1",
     "react-resizable-panels": "^2.1.7",
     "react-select": "^5.9.0",
     "react-tooltip": "^5.28.0",
-    "remark-gfm": "^4.0.0",
     "tailwind-merge": "^2.6.0",
     "tailwind-scrollbar": "^3.1.0",
     "tailwindcss-animate": "^1.0.7",
